@@ -1,0 +1,316 @@
+/* ==========================================================================
+   1. GLOBAL ARCHITECTURE SETUP
+   ========================================================================== */
+:root {
+    --bg-dark: #0a0a0c;
+    --card-dark: #121216;
+    --accent-gold: #d4af37;
+    --text-primary: #f5f5f7;
+    --text-muted: #7e7e86;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    padding-top: 6rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ==========================================================================
+   2. DYNAMIC THEME SYSTEM (DARK DEFAULT // MANUAL LIGHT OVERRIDE)
+   ========================================================================== */
+body.light-theme {
+    --bg-dark: #fbfbfd;
+    --card-dark: #f5f5f7;
+    --text-primary: #1d1d1f;
+    --text-muted: #86868b;
+}
+
+body.light-theme textarea {
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: var(--text-primary);
+}
+
+body.light-theme select {
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: var(--text-muted);
+}
+
+body.light-theme .reference-card-sub {
+    background-color: rgba(0, 0, 0, 0.02);
+    border-left: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   3. STRUCTURAL LAYOUT ELEMENTS
+   ========================================================================== */
+.global-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5rem;
+    background-color: rgba(10, 10, 12, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4rem;
+    z-index: 1000;
+}
+
+body.light-theme .global-header {
+    background-color: rgba(251, 251, 253, 0.85);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.35em;
+    color: var(--text-primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 3rem;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    position: relative;
+    padding: 0.5rem 0;
+    transition: color 0.2s ease;
+}
+
+.nav-item::after {
+    content: '•';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ff6b00;
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.nav-item:hover { color: var(--text-primary); }
+.nav-item:hover::after { opacity: 1; }
+.nav-item.active { color: var(--accent-gold); }
+.nav-item.active::after { display: none; }
+
+.meta-clock {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+}
+
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    padding: 0.35rem 0.8rem;
+    border-radius: 3px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-right: 1.5rem;
+}
+
+.theme-toggle-btn:hover { border-color: var(--accent-gold); color: var(--text-primary); }
+body.light-theme .theme-toggle-btn { border-color: rgba(0, 0, 0, 0.1); }
+
+/* ==========================================================================
+   4. CONTENT WORKSPACE PANELS
+   ========================================================================== */
+.workspace {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.reference-card-hero {
+    background-color: var(--card-dark);
+    padding: 2.5rem;
+    border-left: 3px solid var(--accent-gold);
+    border-radius: 4px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+body.light-theme .reference-card-hero { box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+.ref-meta {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--accent-gold);
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+}
+
+.ref-content { color: var(--text-primary); line-height: 1.6; }
+
+.input-container {
+    background-color: var(--card-dark);
+    padding: 2rem;
+    border-radius: 4px;
+    margin-bottom: 4rem;
+    margin-top: 1rem;
+}
+
+textarea {
+    width: 100%;
+    height: 110px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 4px;
+    color: var(--text-primary);
+    padding: 1.2rem;
+    font-size: 0.95rem;
+    resize: none;
+    outline: none;
+    font-family: var(--font-sans);
+}
+
+textarea:focus { border-color: var(--accent-gold); }
+.input-controls { margin-top: 1.2rem; display: flex; justify-content: space-between; align-items: center; }
+
+select {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    outline: none;
+    font-size: 0.75rem;
+}
+
+button#submitBtn {
+    background-color: var(--accent-gold);
+    color: #000;
+    border: none;
+    padding: 0.7rem 1.8rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   5. FOCUS DISPLAY AREA & ARSENAL GRID
+   ========================================================================== */
+.focus-canvas {
+    background-color: var(--card-dark);
+    padding: 4rem;
+    border-radius: 4px;
+}
+
+.timestamp {
+    font-size: 0.7rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 2rem;
+}
+
+.thought-display {
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--text-primary);
+    margin-bottom: 2.5rem;
+}
+
+.mood-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+}
+
+/* Arsenal Archive Grid Engine Layout */
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.archive-card {
+    background-color: var(--card-dark);
+    padding: 2rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+}
+
+body.light-theme .archive-card {
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+
+.card-date {
+    font-size: 0.6rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.card-snippet {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+.card-tag {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-top: 1.5rem;
+    display: block;
+}
+
+/* Reference Card Sub Layout */
+.reference-card-sub {
+    background-color: var(--card-dark);
+    padding: 2rem;
+    border-left: 2px solid var(--text-muted);
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}

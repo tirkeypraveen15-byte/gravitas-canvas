@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAVITAS // Home Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="global-header">
+        <div class="logo">GRAVITAS //</div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item active"><span>Home</span></a>
+            <a href="arsenal.html" class="nav-item"><span>Arsenal</span></a>
+            <a href="reference.html" class="nav-item"><span>Reference</span></a>
+        </nav>
+        <div>
+            <button id="themeToggle" class="theme-toggle-btn">Light Mode</button>
+            <span class="meta-clock">LOGGING LIVE // 2026</span>
+        </div>
+    </header>
+
+    <main class="workspace page-home">
+        
+        <section class="reference-stream" style="margin-top: 1rem; margin-bottom: 3rem;">
+            <div class="reference-card-hero">
+                <div class="ref-meta" id="homeRefDate">SYSTEM_REF // LOADING TODAY'S FOCUS</div>
+                <p class="ref-content" id="homeRefText" style="font-size: 1.25rem;">
+                    "Aligning system algorithms..."
+                </p>
+                <div class="ref-footer" style="margin-top: 1.2rem;">
+                    <span class="ref-tag" id="homeRefTag">#SYSTEM</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="writing-panel">
+            <h2 class="section-title">CAST A NEW THOUGHT</h2>
+            <div class="input-container">
+                <textarea id="thoughtInput" placeholder="What is conditioning your mind today? Write it down..."></textarea>
+                <div class="input-controls">
+                    <select id="tagInput">
+                        <option value="reflective">#reflective</option>
+                        <option value="cinematic">#cinematic</option>
+                        <option value="economics">#economics</option>
+                        <option value="philosophy">#philosophy</option>
+                    </select>
+                    <button id="submitBtn">Cast into Canvas</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="focus-canvas">
+            <div class="timestamp" id="mainDate">ENTRY_00 // STATUS READY</div>
+            <h1 class="thought-display" id="mainThought">
+                "Your workspace is armed. Type your reflection above to log it into your history."
+            </h1>
+            <div class="canvas-footer">
+                <span class="mood-tag" id="mainTag">#READY</span>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
